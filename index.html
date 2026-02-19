@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 AI WITH ATTITUDE 🔥</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER SETAN -->
+        <header class="header">
+            <h1 class="glitch">🔥 AI WITH ATTITUDE 🔥</h1>
+            <p class="subtitle">"Chat dengan AI yang lebih manusiawi dari manusia!"</p>
+            
+            <!-- STATUS BAR -->
+            <div class="status-bar">
+                <div class="status-item">
+                    <span class="status-label">Online Users:</span>
+                    <span class="status-value" id="onlineUsers">666</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Total Chat:</span>
+                    <span class="status-value" id="totalChat">13.337</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Mood Hari Ini:</span>
+                    <span class="status-value" id="globalMood">😈 SETAN</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CHAT AREA -->
+        <div class="main-area">
+            <!-- SIDEBAR KARAKTER -->
+            <div class="character-sidebar">
+                <h3>🎭 PILIH KARAKTER</h3>
+                
+                <div class="character-list">
+                    <!-- Karakter Setan -->
+                    <div class="character-card active" data-char="setan" id="char-setan">
+                        <div class="char-avatar">😈</div>
+                        <div class="char-info">
+                            <div class="char-name">SATAN</div>
+                            <div class="char-desc">"Gue KRATOS, setan paling kejam"</div>
+                        </div>
+                        <div class="char-status online"></div>
+                    </div>
+
+                    <!-- Karakter Galak -->
+                    <div class="character-card" data-char="galak" id="char-galak">
+                        <div class="char-avatar">👿</div>
+                        <div class="char-info">
+                            <div class="char-name">GALAK</div>
+                            <div class="char-desc">"Ngapain lu? Cepet ngomong!"</div>
+                        </div>
+                        <div class="char-status online"></div>
+                    </div>
+
+                    <!-- Karakter Baper -->
+                    <div class="character-card" data-char="baper" id="char-baper">
+                        <div class="char-avatar">🥺</div>
+                        <div class="char-info">
+                            <div class="char-name">BAPER</div>
+                            <div class="char-desc">"Kok lu gitu sih sama aku..."</div>
+                        </div>
+                        <div class="char-status online"></div>
+                    </div>
+
+                    <!-- Karakter Lucu -->
+                    <div class="character-card" data-char="lucu" id="char-lucu">
+                        <div class="char-avatar">🤪</div>
+                        <div class="char-info">
+                            <div class="char-name">LUCU</div>
+                            <div class="char-desc">"Hihihi ada yang ngajak chat nih!"</div>
+                        </div>
+                        <div class="char-status online"></div>
+                    </div>
+
+                    <!-- Karakter Santuy -->
+                    <div class="character-card" data-char="santuy" id="char-santuy">
+                        <div class="char-avatar">😎</div>
+                        <div class="char-info">
+                            <div class="char-name">SANTUY</div>
+                            <div class="char-desc">"Santuy bro, ngopi dulu..."</div>
+                        </div>
+                        <div class="char-status online"></div>
+                    </div>
+                </div>
+
+                <!-- PREMIUM CHARACTERS -->
+                <div class="premium-section">
+                    <h4>💎 PREMIUM CHARACTERS</h4>
+                    <div class="premium-char">
+                        <span class="premium-icon">👻</span>
+                        <span>GHOST (Misterius)</span>
+                        <span class="premium-tag">VIP</span>
+                    </div>
+                    <div class="premium-char">
+                        <span class="premium-icon">🤖</span>
+                        <span>ROBOT (Logis)</span>
+                        <span class="premium-tag">VIP</span>
+                    </div>
+                    <div class="premium-char">
+                        <span class="premium-icon">🦹</span>
+                        <span>VILLAIN (Jahat)</span>
+                        <span class="premium-tag">VIP</span>
+                    </div>
+                    <button class="upgrade-btn">🔥 UPGRADE PREMIUM 🔥</button>
+                </div>
+
+                <!-- MULTIPLAYER TOGGLE -->
+                <div class="multiplayer-toggle">
+                    <label class="switch">
+                        <input type="checkbox" id="multiplayerToggle">
+                        <span class="slider"></span>
+                    </label>
+                    <span>🎮 Multiplayer Mode (2 AI)</span>
+                </div>
+
+                <!-- SECOND CHARACTER (untuk multiplayer) -->
+                <div class="second-character" id="secondChar" style="display: none;">
+                    <h4>🎭 Pilih Karakter Ke-2</h4>
+                    <select id="secondCharSelect">
+                        <option value="setan">😈 SETAN</option>
+                        <option value="galak">👿 GALAK</option>
+                        <option value="baper">🥺 BAPER</option>
+                        <option value="lucu">🤪 LUCU</option>
+                        <option value="santuy">😎 SANTUY</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- CHAT AREA UTAMA -->
+            <div class="chat-area">
+                <!-- CHAT HEADER -->
+                <div class="chat-header" id="chatHeader">
+                    <div class="chat-with">
+                        <span class="char-icon" id="currentCharIcon">😈</span>
+                        <span class="char-name-large" id="currentCharName">SATAN</span>
+                    </div>
+                    <div class="chat-mood" id="currentMood">
+                        Mood: 🔥 HAUS DARAH
+                    </div>
+                </div>
+
+                <!-- CHAT MESSAGES -->
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Pesan akan diisi JS -->
+                </div>
+
+                <!-- INPUT AREA -->
+                <div class="chat-input-area">
+                    <div class="input-wrapper">
+                        <input type="text" id="userInput" placeholder="Ketik pesan lu di sini..." autocomplete="off">
+                        <button class="send-btn" id="sendBtn">➤</button>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="action-btn" id="generateImageBtn">🎨 Generate Gambar</button>
+                        <button class="action-btn" id="voiceBtn">🔊 Voice Response</button>
+                        <button class="action-btn" id="clearChatBtn">🗑️ Clear Chat</button>
+                    </div>
+                </div>
+
+                <!-- AI LEARNING STATUS -->
+                <div class="learning-status" id="learningStatus">
+                    <span>🧠 AI Learning: Mengenalimu...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- MEMORY PANEL -->
+        <div class="memory-panel">
+            <h3>🧠 AI MEMORY</h3>
+            <div class="memory-content" id="memoryContent">
+                <p>AI ingat bahwa lu...</p>
+                <ul id="memoryList">
+                    <li>• Belum pernah chat sebelumnya</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>⚠️ AI ini punya perasaan! Bisa marah, baper, dan ngegas!</p>
+            <p class="small">🔥 AI WITH ATTITUDE - Chatbot paling nyeleneh sedunia 🔥</p>
+        </footer>
+    </div>
+
+    <!-- MODAL GENERATE GAMBAR -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeImageModal">&times;</span>
+            <h2>🎨 AI GENERATE GAMBAR</h2>
+            <p id="imagePrompt">Berdasarkan mood AI, gambar dibuat...</p>
+            <div class="image-result" id="imageResult">
+                <div class="loading-spinner"></div>
+                <p>AI lagi menggambar dengan emosi...</p>
+            </div>
+            <button class="copy-btn" id="downloadImage">💾 Download Gambar</button>
+        </div>
+    </div>
+
+    <!-- MODAL VOICE -->
+    <div class="modal" id="voiceModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeVoiceModal">&times;</span>
+            <h2>🔊 VOICE RESPONSE</h2>
+            <div class="voice-visualizer" id="voiceVisualizer">
+                <div class="voice-bar"></div>
+                <div class="voice-bar"></div>
+                <div class="voice-bar"></div>
+                <div class="voice-bar"></div>
+                <div class="voice-bar"></div>
+            </div>
+            <p id="voiceText">AI lagi ngomong...</p>
+            <audio id="voiceAudio" controls style="width:100%; margin-top:20px;">
+                <source src="#" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+                      </html>
